@@ -12,9 +12,7 @@ metadata:
   {{- end }}
 spec:
   parentRefs:
-  {{- range .Values.httpRoute.parentRefs }}
-    - {{ tpl (.) $ }}
-  {{- end }}
+    {{- toYaml .Values.httpRoute.parentRefs | nindent 4 }}
   hostnames:
   {{- range .Values.httpRoute.hostnames }}
     - {{ tpl (.) $ | quote }}
